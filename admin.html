@@ -8,81 +8,233 @@
 <title>Quản lý đặt phòng · Nhà Sữa</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1b0a2a;--card:#2f1846;--line:#ffffff1a;--ink:#fff6fb;--mute:#cdb8d9;--pink:#ff4f9a;--ok:#57e3a0;--warn:#ffcf5c}
+:root{--bg:#1b0a2a;--bg2:#24103a;--card:#2f1846;--line:#ffffff1a;--ink:#fff6fb;--mute:#cdb8d9;--pink:#ff4f9a;--ok:#57e3a0;--warn:#ffcf5c;--hh:46px}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-button,input{font:inherit}
-.wrap{max-width:760px;margin:0 auto;padding:14px}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:12px 14px 90px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .logo{font-family:"Dancing Script",cursive;font-size:28px;color:var(--pink)}
-.btn{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn.g{background:#ffffff14;border:1px solid var(--line)}
 .btn.ok{background:#18a865}
 .btn.no{background:#ffffff14;color:#ff9ab8;border:1px solid #ff9ab844}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13.5px}
 .login{background:var(--card);border-radius:20px;padding:20px;display:grid;gap:12px;margin-top:30px}
-.login input{height:48px;border-radius:14px;border:0;padding:0 14px;font-size:16px}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
-.tabs button{flex:none;border:1px solid var(--line);background:#ffffff0d;color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer}
-.tabs button[aria-pressed=true]{background:#fff3e6;color:#3a1240}
+.login input{height:48px;border-radius:14px;border:0;padding:0 14px;font-size:16px;color:#2a0f35}
+.seg{display:inline-flex;background:#ffffff10;border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:#fff3e6;color:#3a1240}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bar{color:var(--mute);font-size:13px;margin:0 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.err{color:#ff9ab8;font-weight:600}
+
+/* date strip */
+.dnav{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.dnav b{flex:1;font-size:17px;text-align:center}
+.dnav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#ffffff0d;font-size:20px;cursor:pointer}
+.strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:10px}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;width:54px;border:1px solid var(--line);background:#ffffff0a;border-radius:14px;padding:6px 0;font-size:11.5px;color:var(--mute);cursor:pointer;line-height:1.3}
+.strip button b{display:block;font-size:18px;color:var(--ink)}
+.strip button i{display:flex;justify-content:center;gap:2px;height:6px;margin-top:3px}
+.strip button i s{width:6px;height:6px;border-radius:50%;text-decoration:none}
+.strip button[aria-pressed=true]{background:#fff3e6;color:#3a1240;border-color:transparent}
+.strip button[aria-pressed=true] b{color:#3a1240}
+
+/* day timeline */
+.tl{background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.tl-head{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);background:var(--card)}
+.tl-head div{padding:8px 6px;font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:6px;justify-content:center}
+.tl-head i{width:10px;height:10px;border-radius:50%;flex:none}
+.tl-body{height:min(68vh,620px);overflow-y:auto;position:relative}
+.tl-grid{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr));position:relative;height:calc(var(--hh)*24)}
+.tl-hours div{height:var(--hh);font-size:11px;color:var(--mute);text-align:right;padding-right:6px;transform:translateY(-7px)}
+.col{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(#0000 0 calc(var(--hh) - 1px),#ffffff12 calc(var(--hh) - 1px) var(--hh));cursor:copy}
+.blk{position:absolute;left:3px;right:3px;border-radius:10px;padding:4px 6px;font-size:12px;line-height:1.25;overflow:hidden;cursor:pointer;color:#2a0f35;border:0;text-align:left;box-shadow:0 2px 8px #0005}
+.blk b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk.pend{outline:2px dashed #fff;outline-offset:-3px}
+.blk.cut-top{border-top-left-radius:0;border-top-right-radius:0}
+.blk.cut-bot{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.src{display:inline-block;font-size:10.5px;font-weight:700;padding:0 5px;border-radius:5px;background:#0000002a;margin-top:2px}
+.now{position:absolute;left:44px;right:0;height:2px;background:#ff3b6b;z-index:3;pointer-events:none}
+.now::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#ff3b6b}
+
+/* week grid */
+.wk{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--bg2)}
+.wk table{border-collapse:collapse;width:100%;min-width:760px;table-layout:fixed}
+.wk th,.wk td{border-bottom:1px solid var(--line);border-left:1px solid var(--line);vertical-align:top;padding:6px}
+.wk th{font-size:12.5px;color:var(--mute);font-weight:600;background:var(--card)}
+.wk th.today{color:#fff;background:#ff4f9a44}
+.wk th:first-child,.wk td:first-child{position:sticky;left:0;background:var(--card);width:92px;z-index:1;border-left:0}
+.wk td:first-child{font-weight:700;font-size:13px}
+.wk td{height:86px;cursor:copy}
+.chipb{display:block;width:100%;border:0;border-radius:8px;padding:3px 6px;margin-bottom:4px;font-size:11.5px;line-height:1.25;text-align:left;cursor:pointer;color:#2a0f35}
+.chipb b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chipb.pend{outline:2px dashed #fff;outline-offset:-2px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:10px 2px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:14px;height:10px;border-radius:3px;background:#ccc}
+.legend i.d{outline:2px dashed #fff;outline-offset:-2px;background:#777}
+
+/* list */
 .stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .stat div{background:var(--card);border-radius:16px;padding:10px 12px}
 .stat b{display:block;font-size:24px}
 .stat span{font-size:12.5px;color:var(--mute)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.tabs button{flex:none;border:1px solid var(--line);background:#ffffff0d;border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff3e6;color:#3a1240}
 .day{font-weight:800;margin:16px 4px 8px;color:var(--mute);font-size:13px}
 .bk{background:var(--card);border-radius:18px;padding:14px;margin-bottom:10px;border-left:5px solid var(--c,#888);display:grid;gap:8px}
 .bk.new{box-shadow:0 0 0 2px var(--pink)}
 .bk .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .bk .t b{font-size:17px}
-.bk .code{font-weight:800;letter-spacing:.05em;color:#ffb3d4}
-.bk .m{color:var(--mute);font-size:14px}
-.st{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.code{font-weight:800;letter-spacing:.05em;color:#ffb3d4}
+.m{color:var(--mute);font-size:14px}
+.st{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
 .st.cho-xac-nhan{background:#ffcf5c22;color:var(--warn)}
 .st.da-xac-nhan{background:#57e3a022;color:var(--ok)}
 .st.da-huy{background:#ffffff14;color:#a08aae}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 .acts .btn{min-height:40px;font-size:14px;flex:1}
 .empty{color:var(--mute);text-align:center;padding:40px 0}
-.bar{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:13px;margin-bottom:10px;flex-wrap:wrap}
-.err{color:#ff9ab8;font-weight:600}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:50}
+.modal .dim{position:absolute;inset:0;background:#000a}
+.modal .panel{position:absolute;left:0;right:0;bottom:0;max-height:94svh;overflow:auto;background:#fff;color:#2a0f35;border-radius:24px 24px 0 0;padding:0 0 calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:760px){.modal .panel{left:50%;right:auto;top:50%;bottom:auto;width:540px;translate:-50% -50%;border-radius:24px;max-height:92vh}}
+.mh{position:sticky;top:0;background:#fff;padding:12px 16px;border-bottom:1px solid #f0e6f2;display:flex;align-items:center;gap:10px;z-index:2}
+.mh h3{margin:0;flex:1;font-size:18px}
+.mh .x{width:40px;height:40px;border-radius:50%;border:0;background:#f4ecf6;font-size:20px;cursor:pointer}
+.mb{padding:14px 16px;display:grid;gap:14px}
+.lbl{font-size:12.5px;font-weight:700;color:#7b5a86;margin-bottom:6px;display:block}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{border:1.5px solid #eadff0;background:#fff;border-radius:12px;min-height:40px;padding:0 12px;font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pick button i{width:10px;height:10px;border-radius:50%}
+.pick button[aria-pressed=true]{background:#2a0f35;border-color:#2a0f35;color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld input,.fld textarea,.fld select{width:100%;border:1.5px solid #eadff0;border-radius:12px;padding:10px 12px;font-size:16px;background:#fff;color:#2a0f35}
+.fld textarea{min-height:60px;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-color:var(--pink);outline:none}
+.hint{font-size:12.5px;color:#8a6f94}
+.merr{color:#d6265f;font-weight:600;font-size:14px}
+.mrow{display:flex;gap:8px;flex-wrap:wrap}
+.mrow .btn{flex:1}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 8px 24px #ff4f9a66;min-height:52px;font-size:16px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><span class="logo">Nhà Sữa · Quản lý</span><button class="btn g" id="out" hidden>Đăng xuất</button></header>
+  <header><span class="logo">Nhà Sữa · Quản lý</span><button class="btn g sm" id="out" hidden>Đăng xuất</button></header>
 
   <form class="login" id="login">
     <b style="font-size:20px">Nhập mã quản lý</b>
     <input id="key" type="password" autocomplete="current-password" placeholder="Mã quản lý">
-    <button class="btn">Vào xem đơn</button>
+    <button class="btn">Vào quản lý</button>
     <div class="err" id="lerr"></div>
   </form>
 
   <div id="app" hidden>
-    <div class="bar"><span id="upd">Đang tải...</span><button class="btn g" id="notif" style="min-height:34px;font-size:13px">Bật thông báo đơn mới</button></div>
-    <div class="stat"><div><b id="sNew">0</b><span>Chờ xác nhận</span></div><div><b id="sToday">0</b><span>Lượt hôm nay</span></div><div><b id="sRev">0K</b><span>Doanh thu đã xác nhận 7 ngày</span></div></div>
-    <div class="tabs" id="tabs">
-      <button data-f="cho-xac-nhan" aria-pressed="true">Chờ xác nhận</button>
-      <button data-f="sap-toi" aria-pressed="false">Sắp tới</button>
-      <button data-f="tat-ca" aria-pressed="false">Tất cả</button>
-      <button data-f="da-huy" aria-pressed="false">Đã hủy</button>
+    <div class="toolbar">
+      <div class="seg" id="views"><button data-v="ngay" aria-pressed="true">Lịch ngày</button><button data-v="tuan" aria-pressed="false">Lịch tuần</button><button data-v="ds" aria-pressed="false">Đơn <span id="pendN"></span></button></div>
+      <button class="btn g sm" id="notif">Bật thông báo đơn mới</button>
     </div>
-    <div id="list"></div>
+    <p class="bar" id="upd">Đang tải...</p>
+
+    <section id="vNgay">
+      <div class="dnav"><button id="prev" aria-label="Ngày trước">‹</button><b id="dLabel"></b><button id="next" aria-label="Ngày sau">›</button></div>
+      <div class="strip" id="strip"></div>
+      <div class="tl">
+        <div class="tl-head" id="tlHead"></div>
+        <div class="tl-body" id="tlBody"><div class="tl-grid" id="tlGrid"></div></div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <p class="hint" style="color:var(--mute)">Chạm vào ô trống để thêm đơn đúng phòng và giờ đó. Chạm vào đơn để sửa, xác nhận hoặc hủy.</p>
+    </section>
+
+    <section id="vTuan" hidden>
+      <div class="dnav"><button id="wprev" aria-label="Tuần trước">‹</button><b id="wLabel"></b><button id="wnext" aria-label="Tuần sau">›</button></div>
+      <div class="wk"><table><thead id="wkHead"></thead><tbody id="wkBody"></tbody></table></div>
+      <div class="legend" id="legend2"></div>
+    </section>
+
+    <section id="vDs" hidden>
+      <div class="stat"><div><b id="sNew">0</b><span>Chờ xác nhận</span></div><div><b id="sToday">0</b><span>Lượt hôm nay</span></div><div><b id="sRev">0K</b><span>Doanh thu đã xác nhận 7 ngày</span></div></div>
+      <div class="tabs" id="tabs">
+        <button data-f="cho-xac-nhan" aria-pressed="true">Chờ xác nhận</button>
+        <button data-f="sap-toi" aria-pressed="false">Sắp tới</button>
+        <button data-f="tat-ca" aria-pressed="false">Tất cả</button>
+        <button data-f="da-huy" aria-pressed="false">Đã hủy</button>
+      </div>
+      <div id="list"></div>
+    </section>
   </div>
 </div>
+<button class="btn fab" id="addBtn" hidden>+ Thêm đơn</button>
+
+<div class="modal" id="modal" hidden>
+  <div class="dim" data-x></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="mT">
+    <div class="mh"><h3 id="mT">Thêm đơn</h3><button class="x" data-x aria-label="Đóng">×</button></div>
+    <form class="mb" id="fm" novalidate>
+      <div id="mInfo" hidden></div>
+      <div><span class="lbl">Phòng</span><div class="pick" id="mRoom"></div></div>
+      <div class="grid2">
+        <label class="fld"><span class="lbl">Ngày nhận</span><input type="date" id="mDate"></label>
+        <label class="fld"><span class="lbl">Giờ nhận</span><input type="time" id="mStart" step="900"></label>
+      </div>
+      <div><span class="lbl">Gói nhanh</span><div class="pick" id="mPkg">
+        <button type="button" data-p="2">2 giờ</button><button type="button" data-p="3">3 giờ</button><button type="button" data-p="4">4 giờ</button><button type="button" data-p="5">5 giờ</button><button type="button" data-p="dem">Qua đêm</button><button type="button" data-p="ngay">Cả ngày</button>
+      </div></div>
+      <div class="grid2">
+        <label class="fld"><span class="lbl">Ngày trả</span><input type="date" id="mEndDate"></label>
+        <label class="fld"><span class="lbl">Giờ trả</span><input type="time" id="mEnd" step="900"></label>
+      </div>
+      <div class="grid2">
+        <label class="fld"><span class="lbl">Tên khách</span><input id="mName" maxlength="60" placeholder="VD: Minh Anh"></label>
+        <label class="fld"><span class="lbl">SĐT (không bắt buộc)</span><input id="mPhone" type="tel" inputmode="numeric" maxlength="12"></label>
+      </div>
+      <div><span class="lbl">Khách đặt qua</span><div class="pick" id="mSrc"></div></div>
+      <div class="grid2">
+        <label class="fld"><span class="lbl">Giá (nghìn đồng)</span><input id="mPrice" type="number" inputmode="numeric" min="0" step="10"></label>
+        <label class="fld"><span class="lbl">Ghi chú</span><input id="mNote" maxlength="300"></label>
+      </div>
+      <div class="merr" id="mErr" role="alert"></div>
+      <div class="mrow"><button class="btn" id="mSave" style="min-height:50px">Lưu đơn</button><button class="btn g" type="button" id="mForce" hidden style="color:#2a0f35;border-color:#eadff0">Vẫn lưu dù trùng</button></div>
+      <div class="mrow" id="mActs" hidden></div>
+    </form>
+  </div>
+</div>
+
 <script src="config.js"></script>
 <script>
 {
-const C = window.NS_CONFIG, $ = s => document.querySelector(s);
+const C = window.NS_CONFIG, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ROOM = Object.fromEntries(C.rooms.map(r => [r.id, r]));
-const PKG = {gio:'Theo giờ', dem:'Qua đêm', ngay:'Cả ngày'};
+const PKG = {gio:'Theo giờ', dem:'Qua đêm', ngay:'Cả ngày', khac:'Tự nhập'};
 const ST = {'cho-xac-nhan':'Chờ xác nhận','da-xac-nhan':'Đã xác nhận','da-huy':'Đã hủy'};
+const SRC = {web:'Web', facebook:'Facebook', tiktok:'TikTok', zalo:'Zalo', goi:'Gọi điện', quen:'Khách quen', khac:'Khác'};
+const pad = n => String(n).padStart(2,'0');
 const tf = o => new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',...o});
 const fT = t => tf({hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(t);
 const fD = t => tf({weekday:'long',day:'2-digit',month:'2-digit'}).format(t);
-const dKey = t => tf({year:'numeric',month:'2-digit',day:'2-digit'}).format(t);
-let KEY = '', rows = [], seen = new Set(), first = true, filter = 'cho-xac-nhan', timer;
-try { KEY = localStorage.getItem('ns_admin_key') || ''; } catch (_) {}
+const fDs = t => tf({day:'2-digit',month:'2-digit'}).format(t);
+const dKey = t => new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(t);
+const hm = t => new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(t);
+const at = (d, t) => new Date(`${d}T${t}:00+07:00`);
+const addDays = (d, n) => { const x = new Date(d + 'T12:00:00+07:00'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0,10); };
+const DOW = ['CN','T2','T3','T4','T5','T6','T7'];
+const dow = d => DOW[new Date(d + 'T12:00:00+07:00').getUTCDay()];
+const today = () => dKey(new Date());
+
+let KEY = '', rows = [], seen = new Set(), first = true, filter = 'cho-xac-nhan', view = 'ngay', timer;
+let day = today(), wStart = today();
+try { KEY = localStorage.getItem('ns_admin_key') || ''; view = localStorage.getItem('ns_admin_view') || 'ngay'; } catch (_) {}
 
 async function rpc(fn, body) {
   const r = await fetch(`${C.supabaseUrl}/rest/v1/rpc/${fn}`, {method:'POST', headers:{apikey:C.supabaseKey,'Content-Type':'application/json'}, body:JSON.stringify(body)});
@@ -91,20 +243,21 @@ async function rpc(fn, body) {
   return j;
 }
 function beep() { try { const a = new AudioContext(), o = a.createOscillator(), g = a.createGain(); o.connect(g); g.connect(a.destination); o.frequency.value = 880; g.gain.setValueAtTime(.2, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + .6); o.start(); o.stop(a.currentTime + .6); } catch (_) {} }
+
 async function load() {
   try {
     const data = await rpc('nhasua_admin_list', {p_key: KEY});
     const fresh = data.filter(b => !seen.has(b.id));
-    if (!first && fresh.length) {
+    const freshWeb = fresh.filter(b => b.source === 'web');
+    if (!first && freshWeb.length) {
       beep();
-      if ('Notification' in window && Notification.permission === 'granted') fresh.forEach(b => new Notification('Đơn mới ' + b.code, {body:`${ROOM[b.room]?.name} · ${fT(new Date(b.start_at))} · ${b.name}`}));
+      if ('Notification' in window && Notification.permission === 'granted') freshWeb.forEach(b => new Notification('Đơn mới ' + b.code, {body:`${ROOM[b.room]?.name} · ${fD(new Date(b.start_at))} ${fT(new Date(b.start_at))} · ${b.name}`}));
     }
     fresh.forEach(b => seen.add(b.id));
-    rows = data.map(b => ({...b, isNew: !first && fresh.includes(b)}));
+    const newIds = new Set(first ? [] : freshWeb.map(b => b.id));
+    rows = data.map(b => ({...b, _s: new Date(b.start_at), _e: new Date(b.end_at), isNew: newIds.has(b.id) || rows.find(r => r.id === b.id)?.isNew}));
     first = false;
     $('#upd').textContent = 'Cập nhật lúc ' + fT(new Date()) + ' · tự làm mới mỗi 20 giây';
-    const pending = rows.filter(b => b.status === 'cho-xac-nhan').length;
-    document.title = (pending ? `(${pending}) ` : '') + 'Quản lý đặt phòng · Nhà Sữa';
     render();
     return true;
   } catch (e) {
@@ -112,49 +265,201 @@ async function load() {
     $('#upd').textContent = 'Mất kết nối, đang thử lại...'; return true;
   }
 }
+
+const live = () => rows.filter(b => b.status !== 'da-huy');
 function render() {
-  const now = Date.now(), today = dKey(new Date());
+  const pending = rows.filter(b => b.status === 'cho-xac-nhan').length;
+  $('#pendN').textContent = pending ? `(${pending})` : '';
+  document.title = (pending ? `(${pending}) ` : '') + 'Quản lý đặt phòng · Nhà Sữa';
+  $$('#views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === view));
+  $('#vNgay').hidden = view !== 'ngay'; $('#vTuan').hidden = view !== 'tuan'; $('#vDs').hidden = view !== 'ds';
+  if (view === 'ngay') renderDay(); else if (view === 'tuan') renderWeek(); else renderList();
+}
+const legend = () => C.rooms.map(r => `<span><i style="background:${r.color}"></i>${esc(r.name)}</span>`).join('') + '<span><i class="d"></i>Viền đứt: chờ xác nhận</span>';
+$('#legend').innerHTML = legend(); $('#legend2').innerHTML = legend();
+
+// ----- day view -----
+$('#tlHead').innerHTML = '<div></div>' + C.rooms.map(r => `<div><i style="background:${r.color}"></i>${esc(r.name.replace('Phòng ',''))}</div>`).join('');
+let scrolled = false;
+function renderDay() {
+  const t0 = at(day, '00:00').getTime(), t1 = t0 + 864e5, isToday = day === today();
+  $('#dLabel').textContent = (isToday ? 'Hôm nay, ' : '') + fD(new Date(t0 + 432e5));
+  // strip of 21 days from today-3
+  const start = addDays(today(), -3);
+  $('#strip').innerHTML = Array.from({length:24}, (_, i) => {
+    const d = addDays(start, i), a = at(d,'00:00').getTime(), b = a + 864e5;
+    const rs = C.rooms.filter(r => live().some(x => x.room === r.id && x._s < b && x._e > a));
+    return `<button data-d="${d}" aria-pressed="${d===day}">${d===today()?'Nay':dow(d)}<b>${+d.slice(8)}</b><i>${rs.map(r=>`<s style="background:${r.color}"></s>`).join('')}</i></button>`;
+  }).join('');
+  const sel = $(`#strip [data-d="${day}"]`); sel && sel.scrollIntoView({block:'nearest', inline:'center'});
+  const H = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'));
+  let html = '<div class="tl-hours">' + Array.from({length:24}, (_, h) => `<div>${h ? pad(h)+':00' : ''}</div>`).join('') + '</div>';
+  for (const r of C.rooms) {
+    html += `<div class="col" data-room="${r.id}">`;
+    for (const b of live().filter(x => x.room === r.id && x._s.getTime() < t1 && x._e.getTime() > t0)) {
+      const s = Math.max(b._s.getTime(), t0), e = Math.min(b._e.getTime(), t1);
+      const top = (s - t0) / 36e5 * H, h = Math.max(22, (e - s) / 36e5 * H - 2);
+      const cls = ['blk', b.status === 'cho-xac-nhan' ? 'pend' : '', b._s.getTime() < t0 ? 'cut-top' : '', b._e.getTime() > t1 ? 'cut-bot' : ''].join(' ');
+      html += `<button class="${cls}" data-id="${esc(b.id)}" style="top:${top}px;height:${h}px;background:${r.color}"><b>${esc(b.name)}</b>${fT(b._s)}–${fT(b._e)}${b._s.getTime() < t0 ? ' (từ hôm trước)' : ''}<br><span class="src">${esc(SRC[b.source] || b.source)}</span></button>`;
+    }
+    html += '</div>';
+  }
+  if (isToday) html += `<div class="now" style="top:${(Date.now() - t0) / 36e5 * H}px"></div>`;
+  $('#tlGrid').innerHTML = html;
+  if (!scrolled) { $('#tlBody').scrollTop = H * (isToday ? Math.max(0, new Date().getHours() - 2) : 8); scrolled = true; }
+}
+$('#strip').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) { day = b.dataset.d; scrolled = false; renderDay(); } });
+$('#prev').addEventListener('click', () => { day = addDays(day, -1); scrolled = false; renderDay(); });
+$('#next').addEventListener('click', () => { day = addDays(day, 1); scrolled = false; renderDay(); });
+$('#tlGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-id]'); if (b) return openForm(rows.find(r => r.id === b.dataset.id));
+  const col = e.target.closest('.col'); if (!col) return;
+  const H = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'));
+  const y = e.clientY - col.getBoundingClientRect().top, mins = Math.min(23*60+30, Math.floor(y / H * 2) * 30);
+  openForm(null, {room: col.dataset.room, date: day, start: `${pad(Math.floor(mins/60))}:${pad(mins%60)}`});
+});
+
+// ----- week view -----
+function renderWeek() {
+  const days = Array.from({length:7}, (_, i) => addDays(wStart, i));
+  $('#wLabel').textContent = `${fDs(new Date(days[0]+'T12:00:00+07:00'))} → ${fDs(new Date(days[6]+'T12:00:00+07:00'))}`;
+  $('#wkHead').innerHTML = '<tr><th></th>' + days.map(d => `<th class="${d===today()?'today':''}">${dow(d)} ${+d.slice(8)}/${+d.slice(5,7)}</th>`).join('') + '</tr>';
+  $('#wkBody').innerHTML = C.rooms.map(r => '<tr><td>' + esc(r.name.replace('Phòng ','')) + '</td>' + days.map(d => {
+    const a = at(d,'00:00').getTime(), b = a + 864e5;
+    const bs = live().filter(x => x.room === r.id && x._s.getTime() < b && x._e.getTime() > a).sort((x, y) => x._s - y._s);
+    return `<td data-room="${r.id}" data-d="${d}">` + bs.map(x => `<button class="chipb ${x.status==='cho-xac-nhan'?'pend':''}" data-id="${esc(x.id)}" style="background:${r.color}"><b>${esc(x.name)}</b>${x._s.getTime() < a ? '…' : fT(x._s)}–${x._e.getTime() > b ? '…' : fT(x._e)}</button>`).join('') + '</td>';
+  }).join('') + '</tr>').join('');
+}
+$('#wkBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-id]'); if (b) return openForm(rows.find(r => r.id === b.dataset.id));
+  const td = e.target.closest('td[data-d]'); if (td) openForm(null, {room: td.dataset.room, date: td.dataset.d, start: '14:00'});
+});
+$('#wprev').addEventListener('click', () => { wStart = addDays(wStart, -7); renderWeek(); });
+$('#wnext').addEventListener('click', () => { wStart = addDays(wStart, 7); renderWeek(); });
+
+// ----- list view -----
+function renderList() {
+  const now = Date.now(), td = today();
   $('#sNew').textContent = rows.filter(b => b.status === 'cho-xac-nhan').length;
-  $('#sToday').textContent = rows.filter(b => b.status !== 'da-huy' && dKey(new Date(b.start_at)) === today).length;
-  $('#sRev').textContent = Math.round(rows.filter(b => b.status === 'da-xac-nhan' && now - new Date(b.start_at) < 7*864e5 && new Date(b.start_at) <= now).reduce((s, b) => s + b.price, 0) / 1000) + 'K';
+  $('#sToday').textContent = live().filter(b => dKey(b._s) === td).length;
+  $('#sRev').textContent = Math.round(rows.filter(b => b.status === 'da-xac-nhan' && now - b._s < 7*864e5 && b._s <= now).reduce((s, b) => s + b.price, 0) / 1000) + 'K';
   let list = rows;
   if (filter === 'cho-xac-nhan') list = rows.filter(b => b.status === 'cho-xac-nhan');
-  if (filter === 'sap-toi') list = rows.filter(b => b.status !== 'da-huy' && new Date(b.end_at) > now).sort((a, b) => new Date(a.start_at) - new Date(b.start_at));
+  if (filter === 'sap-toi') list = live().filter(b => b._e > now).sort((a, b) => a._s - b._s);
   if (filter === 'da-huy') list = rows.filter(b => b.status === 'da-huy');
   if (!list.length) { $('#list').innerHTML = '<div class="empty">Chưa có đơn nào ở mục này.</div>'; return; }
   let last = '', html = '';
   for (const b of list) {
-    const s = new Date(b.start_at), e = new Date(b.end_at), r = ROOM[b.room] || {name:b.room, color:'#888'};
-    const k = filter === 'sap-toi' ? fD(s) : 'Đặt lúc ' + fD(new Date(b.created_at));
+    const r = ROOM[b.room] || {name:b.room, color:'#888'};
+    const k = filter === 'sap-toi' ? fD(b._s) : 'Đặt lúc ' + fD(new Date(b.created_at));
     if (k !== last) { html += `<div class="day">${esc(k)}</div>`; last = k; }
-    const zMsg = `https://zalo.me/${encodeURIComponent(b.phone)}`;
     html += `<div class="bk ${b.isNew?'new':''}" style="--c:${r.color}">
       <div class="t"><b>${esc(r.name)}</b><span class="st ${esc(b.status)}">${esc(ST[b.status]||b.status)}</span></div>
-      <div><span class="code">${esc(b.code)}</span> · ${esc(PKG[b.package])}${b.hours?` ${b.hours} giờ`:''} · <b>${Math.round(b.price/1000)}K</b></div>
-      <div>${esc(fD(s))}, ${fT(s)} → ${fT(e)}</div>
-      <div class="m">${esc(b.name)} · <a href="tel:${esc(b.phone)}" style="color:inherit">${esc(b.phone)}</a>${b.note?`<br>Ghi chú: ${esc(b.note)}`:''}<br>Đặt lúc ${fT(new Date(b.created_at))} ${esc(tf({day:'2-digit',month:'2-digit'}).format(new Date(b.created_at)))}</div>
-      <div class="acts">
-        <a class="btn g" href="tel:${esc(b.phone)}">Gọi</a>
-        <a class="btn g" href="${zMsg}" target="_blank" rel="noopener">Zalo</a>
-        ${b.status !== 'da-xac-nhan' ? `<button class="btn ok" data-id="${esc(b.id)}" data-s="da-xac-nhan">Xác nhận</button>` : ''}
-        ${b.status !== 'da-huy' ? `<button class="btn no" data-id="${esc(b.id)}" data-s="da-huy">Hủy</button>` : `<button class="btn g" data-id="${esc(b.id)}" data-s="cho-xac-nhan">Khôi phục</button>`}
-      </div></div>`;
+      <div><span class="code">${esc(b.code)}</span> · ${esc(SRC[b.source]||b.source)} · <b>${Math.round(b.price/1000)}K</b></div>
+      <div>${esc(fD(b._s))}, ${fT(b._s)} → ${fT(b._e)}${dKey(b._e)!==dKey(b._s)?' hôm sau':''}</div>
+      <div class="m">${esc(b.name)}${b.phone?` · <a href="tel:${esc(b.phone)}">${esc(b.phone)}</a>`:''}${b.note?`<br>Ghi chú: ${esc(b.note)}`:''}</div>
+      <div class="acts">${actBtns(b)}<button class="btn g" data-edit="${esc(b.id)}">Sửa</button></div></div>`;
   }
   $('#list').innerHTML = html;
 }
-$('#list').addEventListener('click', async e => {
-  const b = e.target.closest('[data-s]'); if (!b) return;
-  b.disabled = true;
-  try { await rpc('nhasua_admin_set_status', {p_key: KEY, p_id: b.dataset.id, p_status: b.dataset.s}); const row = rows.find(r => r.id === b.dataset.id); if (row) { row.status = b.dataset.s; row.isNew = false; } render(); }
-  catch (x) { b.disabled = false; $('#upd').textContent = 'Không lưu được: ' + x.message; }
+const actBtns = b => (b.phone ? `<a class="btn g" href="tel:${esc(b.phone)}">Gọi</a><a class="btn g" href="https://zalo.me/${esc(b.phone)}" target="_blank" rel="noopener">Zalo</a>` : '')
+  + (b.status !== 'da-xac-nhan' ? `<button class="btn ok" data-id="${esc(b.id)}" data-s="da-xac-nhan">Xác nhận</button>` : '')
+  + (b.status !== 'da-huy' ? `<button class="btn no" data-id="${esc(b.id)}" data-s="da-huy">Hủy</button>` : `<button class="btn g" data-id="${esc(b.id)}" data-s="cho-xac-nhan">Khôi phục</button>`);
+
+async function setStatus(btn) {
+  btn.disabled = true;
+  try { await rpc('nhasua_admin_set_status', {p_key: KEY, p_id: btn.dataset.id, p_status: btn.dataset.s}); const row = rows.find(r => r.id === btn.dataset.id); if (row) { row.status = btn.dataset.s; row.isNew = false; } closeForm(); render(); }
+  catch (x) { btn.disabled = false; $('#upd').textContent = 'Không lưu được: ' + x.message; }
+}
+$('#list').addEventListener('click', e => {
+  const s = e.target.closest('[data-s]'); if (s) return setStatus(s);
+  const ed = e.target.closest('[data-edit]'); if (ed) openForm(rows.find(r => r.id === ed.dataset.edit));
 });
-$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; [...$('#tabs').children].forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; $$('#tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderList(); });
+$('#views').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; view = b.dataset.v; scrolled = false; try { localStorage.setItem('ns_admin_view', view); } catch (_) {} render(); });
+
+// ----- add / edit form -----
+const F = {id: null, room: C.rooms[0].id, src: 'facebook'};
+$('#mRoom').innerHTML = C.rooms.map(r => `<button type="button" data-v="${r.id}"><i style="background:${r.color}"></i>${esc(r.name.replace('Phòng ',''))}</button>`).join('');
+$('#mSrc').innerHTML = Object.entries(SRC).map(([k, v]) => `<button type="button" data-v="${k}">${v}</button>`).join('');
+const press = () => { $$('#mRoom [data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === F.room)); $$('#mSrc [data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === F.src)); };
+$('#mRoom').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { F.room = b.dataset.v; press(); } });
+$('#mSrc').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { F.src = b.dataset.v; press(); } });
+function setEnd(ms) { const d = new Date(ms); $('#mEndDate').value = dKey(d); $('#mEnd').value = hm(d); }
+$('#mPkg').addEventListener('click', e => {
+  const b = e.target.closest('[data-p]'); if (!b) return;
+  const p = b.dataset.p, d = $('#mDate').value || today();
+  if (p === 'dem') { $('#mStart').value = pad(C.overnight.start) + ':00'; setEnd(at(d, $('#mStart').value).getTime() + C.overnight.hours * 36e5); $('#mPrice').value = C.price.overnight; F.pkg = 'dem'; }
+  else if (p === 'ngay') { $('#mStart').value = pad(C.day.start) + ':00'; setEnd(at(d, $('#mStart').value).getTime() + C.day.hours * 36e5); $('#mPrice').value = C.price.day; F.pkg = 'ngay'; }
+  else { const h = +p; if (!$('#mStart').value) $('#mStart').value = '14:00'; setEnd(at(d, $('#mStart').value).getTime() + h * 36e5); $('#mPrice').value = C.price.first2h + (h - 2) * C.price.extraHour; F.pkg = 'gio'; }
+});
+$('#mDate').addEventListener('change', () => { if (!$('#mEndDate').value || $('#mEndDate').value < $('#mDate').value) $('#mEndDate').value = $('#mDate').value; });
+
+function openForm(b, pre = {}) {
+  $('#mErr').textContent = ''; $('#mForce').hidden = true;
+  F.id = b ? b.id : null; F.pkg = b ? b.package : 'khac';
+  F.room = b ? b.room : (pre.room || C.rooms[0].id); F.src = b ? (b.source || 'web') : 'facebook';
+  $('#mT').textContent = b ? `Đơn ${b.code}` : 'Thêm đơn';
+  $('#mDate').value = b ? dKey(b._s) : (pre.date || day);
+  $('#mStart').value = b ? hm(b._s) : (pre.start || '14:00');
+  if (b) setEnd(b._e.getTime()); else setEnd(at($('#mDate').value, $('#mStart').value).getTime() + 2 * 36e5);
+  $('#mName').value = b ? b.name : ''; $('#mPhone').value = b ? b.phone : '';
+  $('#mPrice').value = b ? Math.round(b.price / 1000) : (pre.date ? C.price.first2h : C.price.first2h);
+  $('#mNote').value = b ? (b.note || '') : '';
+  if (!b) F.pkg = 'gio';
+  $('#mSave').textContent = b ? 'Lưu thay đổi' : 'Lưu đơn';
+  const info = $('#mInfo'), acts = $('#mActs');
+  if (b) {
+    info.hidden = false;
+    info.innerHTML = `<span class="st ${esc(b.status)}" style="background:#f4ecf6;color:#6a4b75">${esc(ST[b.status])}</span> <span class="hint">Đặt qua ${esc(SRC[b.source]||b.source)} lúc ${fT(new Date(b.created_at))} ${fDs(new Date(b.created_at))}</span>`;
+    acts.hidden = false; acts.innerHTML = actBtns(b) + `<button type="button" class="btn g" id="mDel" style="color:#b0174d;border-color:#f3c7d6">Xóa hẳn</button>`;
+  } else { info.hidden = true; acts.hidden = true; acts.innerHTML = ''; }
+  press(); $('#modal').hidden = false; document.body.style.overflow = 'hidden';
+  setTimeout(() => (b ? $('#mSave') : $('#mName')).focus({preventScroll:true}), 50);
+}
+function closeForm() { $('#modal').hidden = true; document.body.style.overflow = ''; }
+$$('[data-x]').forEach(x => x.addEventListener('click', closeForm));
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) closeForm(); });
+$('#mActs').addEventListener('click', async e => {
+  const s = e.target.closest('[data-s]'); if (s) return setStatus(s);
+  if (e.target.closest('#mDel')) {
+    const d = e.target.closest('#mDel');
+    if (d.dataset.sure !== '1') { d.dataset.sure = '1'; d.textContent = 'Bấm lần nữa để xóa'; return; }
+    d.disabled = true;
+    try { await rpc('nhasua_admin_delete', {p_key: KEY, p_id: F.id}); rows = rows.filter(r => r.id !== F.id); closeForm(); render(); }
+    catch (x) { d.disabled = false; $('#mErr').textContent = x.message; }
+  }
+});
+async function save(force) {
+  const err = $('#mErr'), name = $('#mName').value.trim(), phone = $('#mPhone').value.replace(/\D/g, '');
+  const s = at($('#mDate').value, $('#mStart').value), e = at($('#mEndDate').value, $('#mEnd').value);
+  if (!$('#mDate').value || !$('#mStart').value || isNaN(s)) return err.textContent = 'Chọn ngày và giờ nhận phòng.';
+  if (isNaN(e) || e <= s) return err.textContent = 'Giờ trả phòng phải sau giờ nhận phòng.';
+  if (!name) return err.textContent = 'Nhập tên khách.';
+  if (phone && !/^0\d{9}$/.test(phone)) return err.textContent = 'SĐT gồm 10 số, bắt đầu bằng 0 (hoặc để trống).';
+  err.textContent = ''; $('#mForce').hidden = true;
+  const btn = $('#mSave'); btn.disabled = true;
+  try {
+    await rpc('nhasua_admin_save', {p_key: KEY, p_id: F.id, p_room: F.room, p_start: s.toISOString(), p_end: e.toISOString(),
+      p_price: Math.round((+$('#mPrice').value || 0) * 1000), p_name: name, p_phone: phone, p_source: F.src, p_note: $('#mNote').value, p_package: F.pkg || 'khac', p_force: !!force});
+    closeForm(); day = dKey(s); scrolled = false; await load();
+  } catch (x) {
+    err.textContent = x.message;
+    if (/Trùng giờ/.test(x.message)) $('#mForce').hidden = false;
+  } finally { btn.disabled = false; }
+}
+$('#fm').addEventListener('submit', e => { e.preventDefault(); save(false); });
+$('#mForce').addEventListener('click', () => save(true));
+$('#addBtn').addEventListener('click', () => openForm(null, {date: view === 'ngay' ? day : today()}));
+
+// ----- session -----
 $('#notif').addEventListener('click', async () => { if (!('Notification' in window)) { $('#notif').textContent = 'Máy này không hỗ trợ thông báo'; return; } const p = await Notification.requestPermission(); $('#notif').textContent = p === 'granted' ? 'Đã bật thông báo' : 'Chưa cho phép thông báo'; beep(); });
 async function start() {
-  $('#login').hidden = true; $('#app').hidden = false; $('#out').hidden = false;
-  if (await load()) { clearInterval(timer); timer = setInterval(load, 20000); }
+  $('#login').hidden = true; $('#app').hidden = false; $('#out').hidden = false; $('#addBtn').hidden = false;
+  render();
+  if (await load()) { clearInterval(timer); timer = setInterval(() => { if ($('#modal').hidden) load(); }, 20000); }
 }
-function logout() { KEY = ''; try { localStorage.removeItem('ns_admin_key'); } catch (_) {} clearInterval(timer); first = true; seen.clear(); $('#login').hidden = false; $('#app').hidden = true; $('#out').hidden = true; }
+function logout() { KEY = ''; try { localStorage.removeItem('ns_admin_key'); } catch (_) {} clearInterval(timer); first = true; seen.clear(); rows = []; $('#login').hidden = false; $('#app').hidden = true; $('#out').hidden = true; $('#addBtn').hidden = true; }
 $('#out').addEventListener('click', logout);
 $('#login').addEventListener('submit', e => { e.preventDefault(); KEY = $('#key').value.trim(); if (!KEY) return; $('#lerr').textContent = ''; try { localStorage.setItem('ns_admin_key', KEY); } catch (_) {} start(); });
 if (KEY) start();
