@@ -6,6 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#1b0a2a">
 <title>Quản lý đặt phòng · Nhà Sữa</title>
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Nhà Sữa QL">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#1b0a2a;--bg2:#24103a;--card:#2f1846;--line:#ffffff1a;--ink:#fff6fb;--mute:#cdb8d9;--pink:#ff4f9a;--ok:#57e3a0;--warn:#ffcf5c;--hh:46px}
@@ -16,7 +19,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 .wrap{max-width:980px;margin:0 auto;padding:12px 14px 90px}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.logo{font-family:"Dancing Script",cursive;font-size:28px;color:var(--pink)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand img{width:40px;height:40px;border-radius:12px;background:#fff;flex:none}
+.brand span{display:flex;align-items:center;gap:6px;font-weight:600;font-size:17px;letter-spacing:.06em;color:#9cc6cc;line-height:1}
+.brand span b{background:#3a3a3a;color:#fff;font-size:10.5px;letter-spacing:.22em;padding:4px 6px 4px 8px;border-radius:3px;font-weight:700}
+.brand small{font-size:12px;color:var(--mute);letter-spacing:0;font-weight:600;margin-left:4px}
 .btn{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn.g{background:#ffffff14;border:1px solid var(--line)}
 .btn.ok{background:#18a865}
@@ -129,7 +136,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 </head>
 <body>
 <div class="wrap">
-  <header><span class="logo">Nhà Sữa · Quản lý</span><button class="btn g sm" id="out" hidden>Đăng xuất</button></header>
+  <header><a class="brand" href="./admin"><img src="brand/mark.png" alt=""><span>NHÀ SỮA <b>STAY</b><small>Quản lý</small></span></a><button class="btn g sm" id="out" hidden>Đăng xuất</button></header>
 
   <form class="login" id="login">
     <b style="font-size:20px">Nhập mã quản lý</b>
