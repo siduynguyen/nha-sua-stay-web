@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b0a2a">
+<title>Nhà Sữa Stay · Homestay theo giờ Biên Hòa</title>
+<meta name="description" content="Nhà Sữa Stay – homestay theo giờ ở Biên Hòa. 3 phòng 3 mood: Hồng, Xanh Vườn, Xanh Dương. Xem phòng trống và đặt ngay trên điện thoại, chỉ từ 210K.">
+<meta property="og:title" content="Nhà Sữa Stay · Hẹn hò thật chill giữa Biên Hòa">
+<meta property="og:description" content="3 phòng 3 mood, tự check-in, chỉ từ 210K. Xem phòng trống và đặt ngay.">
+<meta property="og:image" content="img/hong-1.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b0a2a;--bg2:#26113a;--card:#2f1846;--line:#ffffff1a;--ink:#fff6fb;--mute:#cdb8d9;--pink:#ff4f9a;--pink2:#ff8cc0;--milk:#fff3e6;--ok:#57e3a0;--r:22px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,7vw,44px)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.logo{font-family:"Dancing Script",cursive;font-size:30px;background:linear-gradient(90deg,var(--pink),var(--pink2) 60%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:700;text-decoration:none;background:linear-gradient(90deg,var(--pink),#ff6fae);color:#fff;box-shadow:0 8px 24px #ff4f9a55;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#ffffff14;box-shadow:none;border:1px solid var(--line)}
+.btn.white{background:var(--milk);color:#3a1240;box-shadow:none}
+:focus-visible{outline:3px solid var(--pink2);outline-offset:2px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:#1b0a2acc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.top nav{display:flex;gap:22px;font-weight:600;font-size:15px;color:var(--mute)}
+.top nav a{text-decoration:none}
+.top .btn{min-height:40px;padding:0 16px;font-size:14px}
+@media(max-width:760px){.top nav{display:none}}
+
+/* hero */
+.hero{padding:18px 0 8px}
+.hero-card{position:relative;border-radius:28px;overflow:hidden;min-height:min(78svh,640px);display:flex;align-items:flex-end;isolation:isolate}
+.hero-card picture,.hero-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:kb 18s ease-in-out infinite alternate}
+.hero-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#1b0a2a10 0%,#1b0a2a30 35%,#1b0a2ae8 78%,#1b0a2a 100%)}
+@keyframes kb{to{transform:scale(1.08) translateY(-2%)}}
+.hero-in{padding:22px;width:100%}
+.hero .pill{display:inline-flex;gap:6px;align-items:center;background:#ffffff22;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.hero .pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px #57e3a033}
+.hero h1{font-size:clamp(38px,10.5vw,68px);margin:12px 0 8px}
+.hero h1 span{font-family:"Dancing Script",cursive;font-weight:700;color:var(--pink2);font-size:1.12em;letter-spacing:0}
+.hero p.sub{color:#f3e4f5;margin:0 0 18px;font-size:17px;max-width:520px}
+.quick{background:#ffffff12;border:1px solid #ffffff26;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:22px;padding:12px;display:grid;grid-template-columns:1fr 1fr auto;gap:10px;max-width:640px}
+.quick label{display:block;font-size:12px;color:var(--mute);margin:0 0 2px 4px}
+.quick select{width:100%;height:46px;border-radius:14px;border:0;background:#ffffffee;color:#2a0f35;font:600 16px "Be Vietnam Pro";padding:0 10px}
+.quick .btn{align-self:end;height:46px}
+@media(max-width:520px){.quick{grid-template-columns:1fr 1fr}.quick .btn{grid-column:1/-1}}
+
+/* price strip */
+.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 6px}
+.price{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:14px}
+.price b{display:block;font-size:clamp(22px,5.4vw,30px);font-weight:800}
+.price b small{font-size:.55em;color:var(--pink2);margin-left:2px}
+.price span{font-size:13px;color:var(--mute)}
+.price.hot{background:linear-gradient(140deg,var(--pink),#b33bd1);border:0}
+.price.hot span{color:#ffe6f2}
+@media(max-width:620px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* sections */
+section{padding:46px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:18px}
+.sec-h p{margin:6px 0 0;color:var(--mute)}
+
+/* mood filter chips */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:14px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#ffffff0d;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--milk);color:#3a1240;border-color:transparent}
+
+/* rooms */
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:980px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.rooms{grid-template-columns:minmax(0,1fr)}}
+.room{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.gal{position:relative}
+.gal .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/3.4;background:#000}
+.gal .track::-webkit-scrollbar{display:none}
+.gal .track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+.gal .badge{position:absolute;left:12px;top:12px;background:#1b0a2acc;backdrop-filter:blur(6px);padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:700}
+.gal .count{position:absolute;right:12px;top:12px;background:#0008;padding:4px 10px;border-radius:999px;font-size:12.5px}
+.gal .dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.gal .dots i{width:6px;height:6px;border-radius:9px;background:#fff8;transition:.2s}
+.gal .dots i.on{width:18px;background:#fff}
+.gal .nav{position:absolute;top:50%;translate:0 -50%;width:38px;height:38px;border-radius:50%;border:0;background:#fffd;color:#2a0f35;font-size:18px;display:grid;place-items:center;opacity:.92}
+.gal .nav.p{left:10px}.gal .nav.n{right:10px}
+@media(hover:none){.gal .nav{display:none}}
+.room .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.room h3{font-size:22px;display:flex;align-items:center;gap:10px}
+.room h3 i{width:14px;height:14px;border-radius:50%;flex:none}
+.room p{margin:0;color:var(--mute);font-size:15px}
+.feats{display:flex;flex-wrap:wrap;gap:6px}
+.feats span{font-size:13px;padding:5px 10px;border-radius:999px;background:#ffffff10;border:1px solid var(--line)}
+.room .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
+.room .from{font-size:13px;color:var(--mute)}
+.room .from b{display:block;font-size:22px;color:var(--ink)}
+.slots{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.slots::-webkit-scrollbar{display:none}
+.slots span{flex:none;font-size:12.5px;padding:4px 9px;border-radius:8px;background:#57e3a01f;color:#9ff0c6;font-weight:600}
+.slots span.busy{background:#ffffff0d;color:#a08aae;text-decoration:line-through}
+.slots-l{font-size:12.5px;color:var(--mute)}
+
+/* perks + steps */
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.perk{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.perk svg{flex:none;width:34px;height:34px;padding:7px;border-radius:12px;background:#ff4f9a22;color:var(--pink2)}
+.perk b{display:block}
+.perk span{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.perks{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+.step{background:var(--milk);color:#3a1240;border-radius:20px;padding:18px;position:relative}
+.step b{display:block;font-size:18px;margin-bottom:4px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;font-weight:800;margin-bottom:10px}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* location */
+.loc{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:stretch}
+.loc .card{background:linear-gradient(150deg,#3a1650,#25103a);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:14px}
+.loc .card .btns{display:flex;flex-wrap:wrap;gap:10px}
+.loc img{border-radius:var(--r);width:100%;height:100%;object-fit:cover;min-height:240px}
+@media(max-width:760px){.loc{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:26px 0 110px;color:var(--mute);font-size:14px}
+
+/* floating bar */
+.fab{position:fixed;z-index:25;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;max-width:520px;margin:0 auto}
+.fab .btn{flex:1}
+.fab .z{flex:0 0 auto;width:54px;padding:0;background:#0068ff;box-shadow:0 8px 22px #0068ff55;font-weight:800;font-size:13px}
+
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:50;display:none}
+.sheet.open{display:block}
+.sheet .dim{position:absolute;inset:0;background:#0009;animation:fade .2s}
+.sheet .panel{position:absolute;left:0;right:0;bottom:0;max-height:94svh;background:#fff;color:#2a0f35;border-radius:26px 26px 0 0;overflow:auto;overscroll-behavior:contain;animation:up .28s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:760px){.sheet .panel{left:50%;right:auto;bottom:auto;top:50%;width:560px;translate:-50% -50%;border-radius:26px;max-height:90vh;animation:fade .2s}}
+@keyframes up{from{transform:translateY(40%);opacity:.4}}
+@keyframes fade{from{opacity:0}}
+.ph{position:sticky;top:0;background:#fff;z-index:2;padding:12px 18px 10px;border-bottom:1px solid #f0e6f2;display:flex;align-items:center;gap:10px}
+.ph h3{font-size:19px;flex:1}
+.ph .x{width:40px;height:40px;border-radius:50%;border:0;background:#f4ecf6;font-size:20px}
+.pb{padding:14px 18px;display:flex;flex-direction:column;gap:18px}
+.lbl{font-size:13px;font-weight:700;color:#7b5a86;margin-bottom:8px;display:block}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:#f4ecf6;padding:5px;border-radius:16px}
+.seg button{border:0;background:none;border-radius:12px;min-height:44px;font-weight:700;font-size:14px;color:#6a4b75;line-height:1.15;padding:4px}
+.seg button small{display:block;font-weight:500;font-size:11.5px}
+.seg button[aria-pressed=true]{background:#fff;color:#2a0f35;box-shadow:0 2px 8px #3a124022}
+.rpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rpick button{border:2px solid #f0e6f2;background:#fff;border-radius:16px;padding:0;overflow:hidden;text-align:left;font-size:13px;font-weight:700}
+.rpick img{aspect-ratio:1.25;object-fit:cover;width:100%}
+.rpick span{display:block;padding:6px 8px}
+.rpick button[aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 0 3px #ff4f9a33}
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:none;width:58px;border:1.5px solid #eadff0;background:#fff;border-radius:14px;padding:8px 0;font-size:12px;color:#7b5a86;line-height:1.25}
+.days button b{display:block;font-size:19px;color:#2a0f35}
+.days button[aria-pressed=true]{background:#2a0f35;border-color:#2a0f35;color:#ffcfe5}
+.days button[aria-pressed=true] b{color:#fff}
+.times{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.times button{border:1.5px solid #eadff0;background:#fff;border-radius:12px;min-height:44px;font-weight:700;font-size:14.5px}
+.times button:disabled{background:#f6f1f7;color:#c2b3c8;text-decoration:line-through;border-color:transparent}
+.times button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+@media(max-width:360px){.times{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1.5px solid #eadff0;background:#fff;font-size:22px;font-weight:700}
+.stepper b{font-size:20px;min-width:76px;text-align:center}
+.fixed{background:#f7f1f9;border-radius:14px;padding:12px 14px;font-weight:600}
+.fld input,.fld textarea{width:100%;border:1.5px solid #eadff0;border-radius:14px;padding:12px 14px;font:16px "Be Vietnam Pro";color:#2a0f35;background:#fff}
+.fld textarea{min-height:70px;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-color:var(--pink);outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+.sum{background:linear-gradient(140deg,#2a0f35,#4a1a5e);color:#fff;border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sum small{display:block;color:#e7cdee;font-size:13px}
+.sum b{font-size:26px}
+.err{color:#d6265f;font-size:14px;font-weight:600;min-height:1em}
+.note{font-size:12.5px;color:#8a6f94}
+.done{text-align:center;padding:26px 20px 10px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.done .ck{width:74px;height:74px;border-radius:50%;background:#e8fbf1;display:grid;place-items:center;color:#18a865}
+.done .code{font-size:30px;font-weight:800;letter-spacing:.06em;background:#fff0f7;color:var(--pink);padding:6px 18px;border-radius:14px}
+.done dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;text-align:left;margin:0;background:#f7f1f9;border-radius:14px;padding:12px 14px;width:100%;font-size:14.5px}
+.done dt{color:#8a6f94}.done dd{margin:0;font-weight:600}
+.done .btns{display:grid;gap:8px;width:100%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#">Nhà Sữa</a>
+  <nav><a href="#phong">Phòng</a><a href="#gia">Bảng giá</a><a href="#cach-dat">Cách đặt</a><a href="#dia-chi">Địa chỉ</a></nav>
+  <button class="btn" data-book>Đặt phòng</button>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div class="hero-card">
+    <picture><source media="(max-width:700px)" srcset="img/hong-4.jpg"><img src="img/hong-2.jpg" alt="Phòng Hồng với giường êm cạnh cửa sổ" fetchpriority="high"></picture>
+    <div class="hero-in">
+      <span class="pill"><i></i>Tự check-in · Riêng tư tuyệt đối</span>
+      <h1>Hẹn hò thật <span>chill</span><br>giữa Biên Hòa</h1>
+      <p class="sub">3 phòng 3 mood, máy chiếu phim, bồn tắm giữa vườn. Theo giờ, qua đêm hay cả ngày đều được.</p>
+      <form class="quick" id="quick">
+        <div><label for="qd">Ngày</label><select id="qd"></select></div>
+        <div><label for="qp">Gói</label><select id="qp"><option value="gio">Theo giờ</option><option value="dem">Qua đêm</option><option value="ngay">Cả ngày</option></select></div>
+        <button class="btn" type="submit">Xem phòng trống</button>
+      </form>
+    </div>
+  </div>
+  <div class="prices" id="gia">
+    <div class="price hot"><b>210<small>K</small></b><span>2 giờ đầu</span></div>
+    <div class="price"><b>+50<small>K</small></b><span>mỗi giờ thêm</span></div>
+    <div class="price"><b>450<small>K</small></b><span>qua đêm · 21h → 10h</span></div>
+    <div class="price"><b>600<small>K</small></b><span>cả ngày · 14h → 12h</span></div>
+  </div>
+</div>
+
+<section id="phong"><div class="wrap">
+  <div class="sec-h"><div><h2>Chọn mood của bạn</h2><p id="avail-l">Lướt ảnh thật, xem giờ trống rồi đặt luôn.</p></div></div>
+  <div class="chips" id="dayChips" role="group" aria-label="Chọn ngày xem giờ trống"></div>
+  <div class="rooms" id="rooms"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-h"><div><h2>Có sẵn hết, chỉ cần tới</h2></div></div>
+  <div class="perks">
+    <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><div><b>Máy chiếu Netflix</b><span>Phim to cả bức tường</span></div></div>
+    <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Tự check-in</b><span>Nhận mã cửa, không gặp ai</span></div></div>
+    <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M6 12V5a2 2 0 0 1 4 0"/></svg><div><b>Bồn tắm</b><span>Ngoài trời giữa vườn hoa</span></div></div>
+    <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg><div><b>Wi-Fi mạnh</b><span>Lướt, xem, chơi thoải mái</span></div></div>
+    <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg><div><b>Máy lạnh</b><span>Mát lạnh mọi phòng</span></div></div>
+    <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h16v10H4zM8 10V6M16 10V6M4 14h16"/></svg><div><b>Bếp mini</b><span>Nấu bữa tối nho nhỏ</span></div></div>
+  </div>
+</div></section>
+
+<section id="cach-dat"><div class="wrap">
+  <div class="sec-h"><div><h2>Đặt trong 1 phút</h2><p>Không cần nhắn hỏi tới hỏi lui.</p></div></div>
+  <div class="steps">
+    <div class="step"><b>Chọn phòng và giờ</b>Giờ nào đã có người đặt sẽ bị gạch, bạn chỉ chọn được giờ còn trống.</div>
+    <div class="step"><b>Điền tên và số điện thoại</b>Bấm "Đặt phòng" là nhà Sữa nhận được đơn ngay.</div>
+    <div class="step"><b>Nhận xác nhận qua Zalo</b>Nhà Sữa gọi hoặc nhắn Zalo xác nhận, gửi mã cửa trước giờ nhận phòng.</div>
+  </div>
+</div></section>
+
+<section id="dia-chi"><div class="wrap loc">
+  <div class="card">
+    <h2>Ghé nhà Sữa</h2>
+    <p style="margin:0;color:var(--mute)" id="addr"></p>
+    <p style="margin:0">Gọi / Zalo: <b id="phone"></b></p>
+    <div class="btns"><a class="btn white" id="mapBtn" href="#" target="_blank" rel="noopener">Chỉ đường Google Maps</a><a class="btn ghost" id="zaloBtn" href="#" target="_blank" rel="noopener">Nhắn Zalo</a></div>
+  </div>
+  <img src="img/hong-3.jpg" alt="Ban công Phòng Hồng" loading="lazy">
+</div></section>
+</main>
+
+<footer><div class="wrap">© Nhà Sữa Stay · Homestay theo giờ Biên Hòa</div></footer>
+
+<div class="fab"><a class="btn z" id="fabZalo" href="#" target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a><button class="btn" data-book>Xem phòng trống & đặt ngay</button></div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="dim" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetT">
+    <div class="ph"><h3 id="sheetT">Đặt phòng</h3><button class="x" data-close aria-label="Đóng">×</button></div>
+    <form class="pb" id="bk" novalidate>
+      <div><span class="lbl">Phòng</span><div class="rpick" id="fRoom"></div></div>
+      <div><span class="lbl">Gói</span><div class="seg" id="fPkg">
+        <button type="button" data-v="gio">Theo giờ<small>từ 210K</small></button>
+        <button type="button" data-v="dem">Qua đêm<small>450K</small></button>
+        <button type="button" data-v="ngay">Cả ngày<small>600K</small></button>
+      </div></div>
+      <div><span class="lbl">Ngày nhận phòng</span><div class="days" id="fDay"></div></div>
+      <div id="timeBox"></div>
+      <div class="two">
+        <label class="fld"><span class="lbl">Tên của bạn</span><input id="fName" autocomplete="name" maxlength="60" placeholder="VD: Minh Anh"></label>
+        <label class="fld"><span class="lbl">Số điện thoại (Zalo)</span><input id="fPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="12" placeholder="09xx xxx xxx"></label>
+      </div>
+      <label class="fld"><span class="lbl">Ghi chú (không bắt buộc)</span><textarea id="fNote" maxlength="300" placeholder="VD: trang trí sinh nhật, tới trễ 15 phút..."></textarea></label>
+      <div class="sum"><div><small id="sumL">Chọn giờ để xem tổng</small><span id="sumT"></span></div><b id="sumP">0K</b></div>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn" type="submit" id="submit" style="width:100%;min-height:54px;font-size:17px">Đặt phòng</button>
+      <p class="note">Thanh toán khi nhà Sữa xác nhận qua Zalo. Giờ đã đặt được giữ cho bạn, phòng được dọn 30 phút giữa hai lượt khách.</p>
+    </form>
+    <div class="done" id="done" hidden></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+{
+const C = window.NS_CONFIG, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DOW = ['CN','T2','T3','T4','T5','T6','T7'];
+const pad = n => String(n).padStart(2,'0');
+const zaloUrl = 'https://zalo.me/' + C.zalo;
+const vnNow = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value])); return {date:`${p.year}-${p.month}-${p.day}`, h:+p.hour, m:+p.minute}; };
+const addDays = (d, n) => { const t = new Date(d + 'T12:00:00+07:00'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0,10); };
+const dayInfo = d => { const t = new Date(d + 'T12:00:00+07:00'); return {dow: DOW[t.getUTCDay()], dd: +d.slice(8), mm: +d.slice(5,7)}; };
+const at = (d, h) => new Date(`${d}T${pad(h)}:00:00+07:00`);
+const fmtT = t => new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(t);
+const fmtD = t => new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday:'short',day:'2-digit',month:'2-digit'}).format(t);
+const today = vnNow().date;
+const DAYS = Array.from({length:14}, (_, i) => addDays(today, i));
+const dayLabel = (d, i) => i === 0 ? 'Hôm nay' : i === 1 ? 'Ngày mai' : `${dayInfo(d).dow} ${dayInfo(d).dd}/${dayInfo(d).mm}`;
+
+// contact bits
+$('#addr').textContent = C.address; $('#phone').textContent = C.phoneText;
+$('#mapBtn').href = C.mapUrl; $('#zaloBtn').href = zaloUrl; $('#fabZalo').href = zaloUrl;
+
+// ---------- availability ----------
+let busy = [], busyOk = false;
+async function rpc(fn, body) {
+  const r = await fetch(`${C.supabaseUrl}/rest/v1/rpc/${fn}`, {method:'POST', headers:{'apikey':C.supabaseKey,'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || 'Lỗi kết nối');
+  return j;
+}
+async function loadBusy() {
+  try {
+    const rows = await rpc('nhasua_busy', {p_from: at(today,0).toISOString(), p_to: at(addDays(today,16),0).toISOString()});
+    busy = rows.map(r => ({room:r.room, s:new Date(r.start_at).getTime(), e:new Date(r.end_at).getTime()}));
+    busyOk = true;
+  } catch (e) { busyOk = false; }
+  renderSlots(); if (sheetOpen()) renderTimes();
+}
+const BUF = C.cleanBufferMin * 60000;
+function isFree(room, start, end) {
+  const now = Date.now();
+  if (start.getTime() < now - 10 * 60000) return false;
+  return !busy.some(b => b.room === room && b.s < end.getTime() + BUF && b.e + BUF > start.getTime());
+}
+function spanFor(pkg, d, h, hours) {
+  if (pkg === 'dem') { const s = at(d, C.overnight.start); return [s, new Date(s.getTime() + C.overnight.hours * 3600000)]; }
+  if (pkg === 'ngay') { const s = at(d, C.day.start); return [s, new Date(s.getTime() + C.day.hours * 3600000)]; }
+  const s = at(d, h); return [s, new Date(s.getTime() + hours * 3600000)];
+}
+const priceFor = (pkg, hours) => pkg === 'dem' ? C.price.overnight : pkg === 'ngay' ? C.price.day : C.price.first2h + Math.max(0, hours - 2) * C.price.extraHour;
+
+// ---------- rooms ----------
+let viewDay = today;
+$('#dayChips').innerHTML = DAYS.slice(0, 7).map((d, i) => `<button class="chip" data-d="${d}" aria-pressed="${i===0}">${dayLabel(d, i)}</button>`).join('');
+$('#dayChips').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; viewDay = b.dataset.d; $$('#dayChips .chip').forEach(c => c.setAttribute('aria-pressed', c === b)); renderSlots(); });
+
+$('#rooms').innerHTML = C.rooms.map(r => `
+<article class="room" id="room-${r.id}">
+  <div class="gal">
+    <div class="track" tabindex="0" aria-label="Ảnh ${esc(r.name)}">${Array.from({length:r.photos},(_,i)=>`<img src="img/${r.id}-${i+1}.jpg" alt="${esc(r.name)} ảnh ${i+1}" loading="${i?'lazy':'eager'}">`).join('')}</div>
+    <span class="badge">${esc(r.tag)}</span><span class="count">1/${r.photos}</span>
+    <button class="nav p" aria-label="Ảnh trước">‹</button><button class="nav n" aria-label="Ảnh sau">›</button>
+    <div class="dots">${Array.from({length:Math.min(r.photos,8)},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+  </div>
+  <div class="body">
+    <h3><i style="background:${r.color}"></i>${esc(r.name)}</h3>
+    <p>${esc(r.line)}</p>
+    <div class="feats">${r.feats.map(f=>`<span>${esc(f)}</span>`).join('')}</div>
+    <div><div class="slots-l" data-sl></div><div class="slots" data-slots></div></div>
+    <div class="row"><div class="from">Chỉ từ<b>210K</b></div><button class="btn" data-book="${r.id}">Chọn phòng này</button></div>
+  </div>
+</article>`).join('');
+
+$$('.gal').forEach(g => {
+  const t = g.querySelector('.track'), n = t.children.length, cnt = g.querySelector('.count'), dots = [...g.querySelectorAll('.dots i')];
+  const go = d => { const i = Math.round(t.scrollLeft / t.clientWidth); t.scrollTo({left:(Math.max(0, Math.min(n-1, i+d))) * t.clientWidth, behavior:'smooth'}); };
+  g.querySelector('.p').addEventListener('click', () => go(-1));
+  g.querySelector('.n').addEventListener('click', () => go(1));
+  t.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+  t.addEventListener('scroll', () => { const i = Math.round(t.scrollLeft / t.clientWidth); cnt.textContent = `${i+1}/${n}`; dots.forEach((d,k)=>d.classList.toggle('on', k === Math.min(i, dots.length-1))); }, {passive:true});
+});
+
+function renderSlots() {
+  const idx = DAYS.indexOf(viewDay);
+  $('#avail-l').textContent = busyOk ? `Giờ còn trống ${dayLabel(viewDay, idx).toLowerCase()}, bấm phòng để đặt.` : 'Lướt ảnh thật, chọn phòng rồi đặt luôn.';
+  C.rooms.forEach(r => {
+    const el = $(`#room-${r.id}`), box = el.querySelector('[data-slots]'), l = el.querySelector('[data-sl]');
+    if (!busyOk) { box.innerHTML = ''; l.textContent = ''; return; }
+    const hrs = [];
+    for (let h = C.hourly.open; h <= C.hourly.lastStart; h++) { const [s, e] = spanFor('gio', viewDay, h, 2); if (s.getTime() > Date.now() - 600000) hrs.push([h, isFree(r.id, s, e)]); }
+    const free = hrs.filter(x => x[1]).length;
+    l.textContent = hrs.length ? `${free} khung 2 giờ còn trống` : 'Hôm nay đã hết giờ nhận phòng';
+    box.innerHTML = hrs.map(([h, f]) => `<span class="${f?'':'busy'}">${pad(h)}:00</span>`).join('');
+  });
+}
+
+// quick search
+$('#qd').innerHTML = DAYS.map((d, i) => `<option value="${d}">${dayLabel(d, i)}</option>`).join('');
+$('#quick').addEventListener('submit', e => { e.preventDefault(); openSheet({day: $('#qd').value, pkg: $('#qp').value}); });
+
+// ---------- booking sheet ----------
+const S = {room: C.rooms[0].id, pkg: 'gio', day: today, h: null, hours: 2};
+const sheet = $('#sheet'); const sheetOpen = () => sheet.classList.contains('open');
+$('#fRoom').innerHTML = C.rooms.map(r => `<button type="button" data-v="${r.id}"><img src="img/${r.id}-1.jpg" alt=""><span>${esc(r.name.replace('Phòng ',''))}</span></button>`).join('');
+$('#fDay').innerHTML = DAYS.map((d, i) => { const x = dayInfo(d); return `<button type="button" data-v="${d}">${i===0?'Nay':x.dow}<b>${x.dd}</b>th${x.mm}</button>`; }).join('');
+
+function openSheet(o = {}) {
+  Object.assign(S, o); if (o.room || o.day || o.pkg) S.h = null;
+  $('#bk').hidden = false; $('#done').hidden = true; $('#err').textContent = '';
+  sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden';
+  render(); loadBusy();
+}
+function closeSheet() { sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
+$$('[data-close]').forEach(b => b.addEventListener('click', closeSheet));
+addEventListener('keydown', e => { if (e.key === 'Escape' && sheetOpen()) closeSheet(); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-book]'); if (!b) return; openSheet(b.dataset.book ? {room: b.dataset.book, day: viewDay} : {day: viewDay}); });
+
+const pick = (sel, key, after) => $(sel).addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; S[key] = b.dataset.v; S.h = null; after && after(); render(); });
+pick('#fRoom', 'room'); pick('#fPkg', 'pkg'); pick('#fDay', 'day');
+
+function render() {
+  $$('#fRoom [data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.room));
+  $$('#fPkg [data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.pkg));
+  $$('#fDay [data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.day));
+  const db = $(`#fDay [data-v="${S.day}"]`); db && db.scrollIntoView({block:'nearest', inline:'center'});
+  renderTimes();
+}
+function renderTimes() {
+  const box = $('#timeBox');
+  if (S.pkg === 'gio') {
+    let html = `<span class="lbl">Giờ nhận phòng</span><div class="times">`;
+    for (let h = C.hourly.open; h <= C.hourly.lastStart; h++) {
+      const [s, e] = spanFor('gio', S.day, h, S.hours); const ok = isFree(S.room, s, e);
+      if (S.h === h && !ok) S.h = null;
+      html += `<button type="button" data-h="${h}" ${ok?'':'disabled'} aria-pressed="${S.h===h}">${pad(h)}:00</button>`;
+    }
+    html += `</div><div style="margin-top:14px"><span class="lbl">Thời gian ở</span><div class="stepper"><button type="button" data-hh="-1" aria-label="Bớt 1 giờ">−</button><b>${S.hours} giờ</b><button type="button" data-hh="1" aria-label="Thêm 1 giờ">+</button></div></div>`;
+    box.innerHTML = html;
+  } else {
+    const [s, e] = spanFor(S.pkg, S.day); const ok = isFree(S.room, s, e);
+    S.h = ok ? (S.pkg === 'dem' ? C.overnight.start : C.day.start) : null;
+    box.innerHTML = `<span class="lbl">Giờ nhận và trả phòng</span><div class="fixed" style="${ok?'':'color:#c0245a'}">${ok ? (S.pkg==='dem'?C.overnight.label:C.day.label) : 'Phòng đã kín khung này, bạn thử ngày hoặc phòng khác nha'}</div>`;
+  }
+  updateSum();
+}
+$('#timeBox').addEventListener('click', e => {
+  const t = e.target.closest('[data-h]'); if (t && !t.disabled) { S.h = +t.dataset.h; renderTimes(); return; }
+  const k = e.target.closest('[data-hh]'); if (k) { S.hours = Math.max(2, Math.min(C.hourly.maxHours, S.hours + +k.dataset.hh)); renderTimes(); }
+});
+function updateSum() {
+  const room = C.rooms.find(r => r.id === S.room);
+  $('#sumP').textContent = priceFor(S.pkg, S.hours) + 'K';
+  if (S.h === null) { $('#sumL').textContent = room.name; $('#sumT').textContent = 'Chọn giờ để giữ chỗ'; return; }
+  const [s, e] = spanFor(S.pkg, S.day, S.h, S.hours);
+  $('#sumL').textContent = room.name;
+  $('#sumT').textContent = `${fmtD(s)} · ${fmtT(s)} → ${fmtT(e)}`;
+}
+
+$('#bk').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('#err'), name = $('#fName').value.trim(), phone = $('#fPhone').value.replace(/\D/g, ''), note = $('#fNote').value.trim();
+  if (S.h === null) return err.textContent = 'Bạn chọn giờ nhận phòng nha.';
+  if (name.length < 2) return err.textContent = 'Cho nhà Sữa xin tên của bạn nha.';
+  if (!/^0\d{9}$/.test(phone)) return err.textContent = 'Số điện thoại gồm 10 số, bắt đầu bằng 0.';
+  err.textContent = '';
+  const btn = $('#submit'); btn.disabled = true; btn.textContent = 'Đang gửi...';
+  const [s, en] = spanFor(S.pkg, S.day, S.h, S.hours);
+  const room = C.rooms.find(r => r.id === S.room), price = priceFor(S.pkg, S.hours);
+  try {
+    const res = await rpc('nhasua_create_booking', {p_room:S.room, p_package:S.pkg, p_start:s.toISOString(), p_hours:S.pkg==='gio'?S.hours:null, p_name:name, p_phone:phone, p_note:note});
+    showDone({code: res.code, room, s, e: new Date(res.end_at), price: Math.round(res.price/1000), name, phone, note, saved: true});
+    loadBusy();
+  } catch (x) {
+    const msg = String(x.message || '');
+    if (/có người đặt|đã qua|tối đa|nhiều đơn|Gói/.test(msg)) { err.textContent = msg; loadBusy(); }
+    else showDone({code: null, room, s, e: en, price, name, phone, note, saved: false});
+  } finally { btn.disabled = false; btn.textContent = 'Đặt phòng'; }
+});
+
+function showDone(o) {
+  const pkgName = {gio:`Theo giờ (${S.hours} giờ)`, dem:'Qua đêm', ngay:'Cả ngày'}[S.pkg];
+  const msg = `Chào nhà Sữa, mình ${o.saved?'vừa đặt phòng trên web':'muốn đặt phòng'}:\n${o.code?'Mã: '+o.code+'\n':''}${o.room.name} · ${pkgName}\n${fmtD(o.s)} ${fmtT(o.s)} → ${fmtT(o.e)}\nTổng: ${o.price}K\nTên: ${o.name} · SĐT: ${o.phone}${o.note?'\nGhi chú: '+o.note:''}`;
+  const d = $('#done');
+  d.innerHTML = `
+    <div class="ck"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h3 style="font-size:24px">${o.saved ? 'Đã giữ chỗ cho bạn!' : 'Gửi qua Zalo giúp nhà Sữa nha'}</h3>
+    ${o.code ? `<div class="code">${esc(o.code)}</div>` : ''}
+    <p style="margin:0;color:#6a4b75">${o.saved ? 'Nhà Sữa đã nhận đơn và sẽ gọi hoặc nhắn Zalo xác nhận trong ít phút.' : 'Kết nối đang chậm nên đơn chưa gửi được. Bấm nút dưới để copy đơn và gửi Zalo, nhà Sữa giữ phòng ngay.'}</p>
+    <dl><dt>Phòng</dt><dd>${esc(o.room.name)}</dd><dt>Gói</dt><dd>${esc(pkgName)}</dd><dt>Thời gian</dt><dd>${esc(fmtD(o.s))} · ${fmtT(o.s)} → ${fmtT(o.e)}</dd><dt>Tổng</dt><dd>${o.price}K</dd><dt>Tên</dt><dd>${esc(o.name)}</dd><dt>SĐT</dt><dd>${esc(o.phone)}</dd></dl>
+    <div class="btns"><button class="btn" id="cpZ">Copy đơn & mở Zalo</button><button class="btn ghost" style="color:#2a0f35;border-color:#eadff0" data-close2>Xong</button></div>
+    <p class="note">Zalo nhà Sữa: ${esc(C.phoneText)}</p>`;
+  $('#bk').hidden = true; d.hidden = false; $('.panel').scrollTop = 0;
+  $('#cpZ').addEventListener('click', async () => { try { await navigator.clipboard.writeText(msg); } catch (_) {} location.href = zaloUrl; });
+  d.querySelector('[data-close2]').addEventListener('click', () => { closeSheet(); $('#bk').reset(); });
+}
+
+loadBusy();
+setInterval(() => { if (document.visibilityState === 'visible') loadBusy(); }, 60000);
+}
+</script>
+</body>
+</html>
